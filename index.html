@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafiz Moeen Raza — WordPress Website Designer &amp; UI/UX Designer</title>
+<meta name="description" content="Hafiz Moeen Raza — WordPress Website Designer &amp; UI/UX Designer. Real estate, eCommerce &amp; business websites built with Elementor, WooCommerce &amp; modern UI/UX.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#0D0D0F',
+          bgalt: '#141416',
+          surface: '#19191C',
+          surface2: '#202024',
+          line: '#2A2A2E',
+          ink: '#F2EFE9',
+          muted: '#9C9994',
+          gold: '#C9A24B',
+          goldsoft: '#E3C983',
+          slate: '#7E8FA3',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  * { scroll-behavior: smooth; }
+  body { background-color: #0D0D0F; }
+
+  ::selection { background: #C9A24B; color: #0D0D0F; }
+
+  /* thin scrollbar */
+  ::-webkit-scrollbar { width: 9px; }
+  ::-webkit-scrollbar-track { background: #0D0D0F; }
+  ::-webkit-scrollbar-thumb { background: #2A2A2E; border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a40; }
+
+  /* faint grid texture on hero/contact */
+  .grid-texture {
+    background-image:
+      linear-gradient(rgba(242,239,233,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242,239,233,0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  /* browser-chrome signature card */
+  .chrome {
+    border: 1px solid #2A2A2E;
+    background: #161618;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .chrome-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #1D1D20;
+    border-bottom: 1px solid #2A2A2E;
+  }
+  .chrome-dot { width: 9px; height: 9px; border-radius: 999px; }
+  .chrome-url {
+    flex: 1;
+    margin-left: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #75726d;
+    background: #141416;
+    border: 1px solid #2A2A2E;
+    border-radius: 999px;
+    padding: 4px 12px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #C9A24B;
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    height: 1px; width: 0;
+    background: #C9A24B;
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+  .nav-link.active { color: #F2EFE9; }
+
+  .btn-gold {
+    background: linear-gradient(180deg, #E3C983, #C9A24B);
+    color: #14100a;
+  }
+  .btn-gold:hover { filter: brightness(1.06); }
+
+  .card-hover {
+    transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: #C9A24B55;
+  }
+
+  .cursor-blink::after {
+    content: '_';
+    color: #C9A24B;
+    animation: blink 1s step-start infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .timeline-line {
+    background: linear-gradient(180deg, #C9A24B, #2A2A2E 85%);
+  }
+
+  input, textarea { background: transparent; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up { transition: none; opacity: 1; transform: none; }
+    .cursor-blink::after { animation: none; }
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid #C9A24B;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+
+<body class="bg-bg text-ink font-body antialiased">
+
+<!-- ============ NAV ============ -->
+<header class="fixed top-0 inset-x-0 z-50 border-b border-line/70 bg-bg/85 backdrop-blur">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+    <a href="#top" class="font-display text-lg tracking-tight">moeen<span class="text-gold">.</span>design</a>
+
+    <nav class="hidden md:flex items-center gap-8 text-sm text-muted font-mono">
+      <a href="#about" class="nav-link">about</a>
+      <a href="#services" class="nav-link">services</a>
+      <a href="#skills" class="nav-link">skills</a>
+      <a href="#experience" class="nav-link">experience</a>
+      <a href="#projects" class="nav-link">projects</a>
+      <a href="#education" class="nav-link">education</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="hidden sm:inline-flex items-center rounded-full btn-gold text-xs font-semibold px-5 py-2.5 tracking-wide">
+        Contact Me
+      </a>
+      <button id="menuBtn" aria-label="Toggle menu" class="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 border border-line rounded-md">
+        <span class="w-4 h-px bg-ink"></span>
+        <span class="w-4 h-px bg-ink"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div id="mobileMenu" class="md:hidden hidden border-t border-line bg-bg px-6 py-5 flex flex-col gap-4 text-sm font-mono text-muted">
+    <a href="#about" class="mobile-link">about</a>
+    <a href="#services" class="mobile-link">services</a>
+    <a href="#skills" class="mobile-link">skills</a>
+    <a href="#experience" class="mobile-link">experience</a>
+    <a href="#projects" class="mobile-link">projects</a>
+    <a href="#education" class="mobile-link">education</a>
+    <a href="#contact" class="mobile-link text-gold">contact</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative pt-32 pb-24 md:pt-44 md:pb-32 grid-texture overflow-hidden">
+  <div class="pointer-events-none absolute -top-32 right-0 w-[520px] h-[520px] rounded-full bg-gold/10 blur-[120px]"></div>
+
+  <div class="max-w-6xl mx-auto px-6 md:px-10 grid md:grid-cols-[1.1fr_0.9fr] gap-16 items-center relative">
+
+    <div class="fade-up">
+      <p class="eyebrow mb-5">WordPress Design &middot; UI/UX &middot; Rahim Yar Khan, Pakistan</p>
+      <h1 class="font-display font-medium text-5xl sm:text-6xl lg:text-[4.2rem] leading-[1.05] tracking-tight">
+        Hafiz Moeen<br>Raza
+      </h1>
+      <p class="font-display italic text-2xl sm:text-3xl text-goldsoft mt-4 cursor-blink">Building websites that work</p>
+
+      <p class="text-muted text-[15px] leading-relaxed mt-6 max-w-md">
+        I design and build responsive WordPress websites and user-focused interfaces for real estate,
+        eCommerce and business brands — from first wireframe to a site clients are proud to launch.
+      </p>
+
+      <div class="flex flex-wrap gap-4 mt-9">
+        <a href="#projects" class="inline-flex items-center gap-2 rounded-full btn-gold font-semibold text-sm px-7 py-3.5">
+          View Portfolio
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-line text-sm font-semibold px-7 py-3.5 hover:border-gold/60 transition-colors">
+          Contact Me
+        </a>
+      </div>
+
+      <div class="flex flex-wrap gap-x-8 gap-y-3 mt-11 pt-8 border-t border-line/70 text-sm text-muted font-mono">
+        <a href="mailto:moeen900@gmail.com" class="hover:text-ink transition-colors">moeen900@gmail.com</a>
+        <a href="tel:+923477290072" class="hover:text-ink transition-colors">+92 347 7290072</a>
+        <a href="https://moeen-design.vercel.app" target="_blank" rel="noopener" class="hover:text-ink transition-colors">moeen-design.vercel.app</a>
+        <a href="https://linkedin.com/in/moeen-raza-68301a2a8/" target="_blank" rel="noopener" class="hover:text-ink transition-colors">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- signature browser-chrome visual -->
+    <div class="fade-up chrome shadow-2xl shadow-black/40">
+      <div class="chrome-bar">
+        <span class="chrome-dot bg-[#e05a4d]"></span>
+        <span class="chrome-dot bg-[#e3b34d]"></span>
+        <span class="chrome-dot bg-[#4da76b]"></span>
+        <span class="chrome-url">moeen-design.vercel.app/portfolio</span>
+      </div>
+      <div class="p-6 space-y-4 bg-[#141416]">
+        <div class="h-3 w-1/3 rounded-full bg-line"></div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2 h-24 rounded-lg bg-gradient-to-br from-gold/25 to-transparent border border-line"></div>
+          <div class="h-24 rounded-lg bg-surface2 border border-line"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="h-16 rounded-lg bg-surface2 border border-line"></div>
+          <div class="h-16 rounded-lg bg-surface2 border border-line"></div>
+          <div class="h-16 rounded-lg bg-gradient-to-br from-gold/20 to-transparent border border-line"></div>
+        </div>
+        <div class="flex gap-3">
+          <div class="h-2 w-1/4 rounded-full bg-line"></div>
+          <div class="h-2 w-1/6 rounded-full bg-line"></div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between px-6 py-4 border-t border-line bg-[#161618]">
+        <span class="font-mono text-xs text-muted">status: <span class="text-[#4da76b]">shipped</span></span>
+        <span class="font-display text-sm"><span class="text-gold font-semibold">40+</span> websites delivered</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="py-24 md:py-32 border-t border-line/70">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 grid md:grid-cols-[0.9fr_1.1fr] gap-14">
+
+    <div class="fade-up">
+      <p class="eyebrow mb-4">Profile</p>
+      <h2 class="font-display text-3xl sm:text-4xl leading-tight">
+        Design and development,<br>under one roof.
+      </h2>
+    </div>
+
+    <div class="fade-up space-y-5 text-muted text-[15px] leading-relaxed">
+      <p>
+        I'm a WordPress Website Designer and UI/UX Designer building responsive, user-focused websites
+        for real estate, eCommerce and business clients. My work spans Elementor Pro, WooCommerce and
+        Crocoblock/Jet plugins on the development side, paired with wireframing, visual design and
+        interface planning on the UX side.
+      </p>
+      <p>
+        I handle full website workflows — design planning, WordPress development, content and listing
+        management, speed optimization, maintenance, and integrations including AI chatbots and APIs —
+        so a project doesn't lose consistency moving from design into a live site.
+      </p>
+      <p>
+        Beyond WordPress, I design interfaces for mobile apps, dashboards and landing pages, always with
+        the same focus: clean layouts, clear hierarchy, and a site that performs as well as it looks.
+      </p>
+
+      <div class="grid grid-cols-3 gap-4 pt-6">
+        <div class="border-t border-line pt-4">
+          <p class="font-display text-3xl text-gold">40+</p>
+          <p class="text-xs font-mono text-muted mt-1">Websites shipped</p>
+        </div>
+        <div class="border-t border-line pt-4">
+          <p class="font-display text-3xl text-gold">3+</p>
+          <p class="text-xs font-mono text-muted mt-1">Years experience</p>
+        </div>
+        <div class="border-t border-line pt-4">
+          <p class="font-display text-3xl text-gold">2</p>
+          <p class="text-xs font-mono text-muted mt-1">Countries served</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="py-24 md:py-32 border-t border-line/70 bg-bgalt">
+  <div class="max-w-6xl mx-auto px-6 md:px-10">
+    <div class="fade-up flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14">
+      <div>
+        <p class="eyebrow mb-4">What I Do</p>
+        <h2 class="font-display text-3xl sm:text-4xl">Core expertise</h2>
+      </div>
+      <p class="text-muted text-sm max-w-sm">Design and development services covering the full lifecycle of a website — from first sketch to ongoing support.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="fade-up card-hover border border-line rounded-xl p-7 bg-surface">
+        <svg class="mb-5" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r="0.6" fill="#C9A24B"/></svg>
+        <h3 class="font-display text-lg mb-2">WordPress Website Design</h3>
+        <p class="text-muted text-sm leading-relaxed">Responsive, on-brand websites built for real business goals — not just templated pages.</p>
+      </div>
+
+      <div class="fade-up card-hover border border-line rounded-xl p-7 bg-surface">
+        <svg class="mb-5" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+        <h3 class="font-display text-lg mb-2">Elementor / Elementor Pro</h3>
+        <p class="text-muted text-sm leading-relaxed">Custom page building and theme customization tailored to project-specific functionality.</p>
+      </div>
+
+      <div class="fade-up card-hover border border-line rounded-xl p-7 bg-surface">
+        <svg class="mb-5" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <h3 class="font-display text-lg mb-2">UI/UX for Web &amp; Mobile</h3>
+        <p class="text-muted text-sm leading-relaxed">Wireframes, mockups and interfaces for websites, apps and dashboards, built around real users.</p>
+      </div>
+
+      <div class="fade-up card-hover border border-line rounded-xl p-7 bg-surface">
+        <svg class="mb-5" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2l2.6 12.6a2 2 0 0 0 2 1.6h8a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+        <h3 class="font-display text-lg mb-2">WooCommerce Store Design</h3>
+        <p class="text-muted text-sm leading-relaxed">Store layouts and product presentation built for a smooth, conversion-friendly shopping flow.</p>
+      </div>
+
+      <div class="fade-up card-hover border border-line rounded-xl p-7 bg-surface">
+        <svg class="mb-5" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg>
+        <h3 class="font-display text-lg mb-2">Real Estate Website Design</h3>
+        <p class="text-muted text-sm leading-relaxed">Property listing sites built for clarity, easy browsing and ongoing listing management.</p>
+      </div>
+
+      <div class="fade-up card-hover border border-line rounded-xl p-7 bg-surface">
+        <svg class="mb-5" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M8 13h8"/></svg>
+        <h3 class="font-display text-lg mb-2">Landing Page Design</h3>
+        <p class="text-muted text-sm leading-relaxed">Focused, conversion-oriented pages for campaigns, products and services.</p>
+      </div>
+
+      <div class="fade-up card-hover border border-line rounded-xl p-7 bg-surface">
+        <svg class="mb-5" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+        <h3 class="font-display text-lg mb-2">Website Redesign &amp; UX</h3>
+        <p class="text-muted text-sm leading-relaxed">Improving usability, layout and visual consistency on existing sites without starting over.</p>
+      </div>
+
+      <div class="fade-up card-hover border border-line rounded-xl p-7 bg-surface">
+        <svg class="mb-5" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+        <h3 class="font-display text-lg mb-2">Maintenance &amp; Optimization</h3>
+        <p class="text-muted text-sm leading-relaxed">Backups, updates, troubleshooting and speed improvements to keep sites healthy long-term.</p>
+      </div>
+
+      <div class="fade-up card-hover border border-line rounded-xl p-7 bg-surface">
+        <svg class="mb-5" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/></svg>
+        <h3 class="font-display text-lg mb-2">AI Chatbot &amp; API Integration</h3>
+        <p class="text-muted text-sm leading-relaxed">Adding chatbot and API-based features to extend what a website can do for its visitors.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="py-24 md:py-32 border-t border-line/70">
+  <div class="max-w-6xl mx-auto px-6 md:px-10">
+    <div class="fade-up mb-14">
+      <p class="eyebrow mb-4">Toolkit</p>
+      <h2 class="font-display text-3xl sm:text-4xl">Skills &amp; tools</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <div class="fade-up">
+        <div class="chrome-url inline-block mb-5 !text-[11px]">/wordpress-&amp;-web</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-chip">WordPress</span>
+          <span class="skill-chip">Elementor Pro</span>
+          <span class="skill-chip">WooCommerce</span>
+          <span class="skill-chip">Crocoblock / Jet</span>
+          <span class="skill-chip">Rank Math SEO</span>
+          <span class="skill-chip">Yoast SEO</span>
+          <span class="skill-chip">LiteSpeed / Caching</span>
+          <span class="skill-chip">HTML / CSS</span>
+          <span class="skill-chip">Site Migration</span>
+          <span class="skill-chip">AI Chatbots</span>
+          <span class="skill-chip">API Integrations</span>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <div class="chrome-url inline-block mb-5 !text-[11px]">/ui-ux-design</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-chip">Website UI</span>
+          <span class="skill-chip">Mobile App UI</span>
+          <span class="skill-chip">Dashboard UI</span>
+          <span class="skill-chip">eCommerce UI</span>
+          <span class="skill-chip">Landing Pages</span>
+          <span class="skill-chip">Wireframing</span>
+          <span class="skill-chip">Prototyping</span>
+          <span class="skill-chip">Responsive Design</span>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <div class="chrome-url inline-block mb-5 !text-[11px]">/design-tools</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-chip">Figma</span>
+          <span class="skill-chip">Adobe Photoshop</span>
+          <span class="skill-chip">Adobe XD</span>
+          <span class="skill-chip">Canva</span>
+          <span class="skill-chip">CorelDRAW</span>
+        </div>
+        <div class="chrome-url inline-block mt-8 mb-5 !text-[11px]">/languages</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-chip">Urdu</span>
+          <span class="skill-chip">English</span>
+          <span class="skill-chip">Punjabi</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" class="py-24 md:py-32 border-t border-line/70 bg-bgalt">
+  <div class="max-w-6xl mx-auto px-6 md:px-10">
+    <div class="fade-up mb-16">
+      <p class="eyebrow mb-4">Career</p>
+      <h2 class="font-display text-3xl sm:text-4xl">Experience</h2>
+    </div>
+
+    <div class="relative pl-8 md:pl-10 space-y-14">
+      <div class="absolute left-[3px] md:left-[5px] top-2 bottom-2 w-px timeline-line"></div>
+
+      <!-- Job 1 -->
+      <div class="fade-up relative">
+        <span class="absolute -left-8 md:-left-10 top-2 w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-bgalt"></span>
+        <div class="chrome">
+          <div class="chrome-bar">
+            <span class="chrome-dot bg-[#e05a4d]"></span>
+            <span class="chrome-dot bg-[#e3b34d]"></span>
+            <span class="chrome-dot bg-[#4da76b]"></span>
+            <span class="chrome-url">webhulks.com/team/moeen</span>
+          </div>
+          <div class="p-6 sm:p-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-3 mb-1">
+              <h3 class="font-display text-xl sm:text-2xl">WordPress Website Designer &amp; UI/UX Designer</h3>
+              <span class="font-mono text-xs text-gold">March 2022 — Present</span>
+            </div>
+            <p class="text-muted text-sm mb-6">Web Hulks · Project-Based / Contract · Rahim Yar Khan, Pakistan</p>
+
+            <p class="text-muted text-[15px] leading-relaxed mb-6">
+              Contributed to design, development, customization and maintenance of websites for clients across
+              real estate, eCommerce and business sectors — handling both the WordPress build and the interface
+              design behind it.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-muted mb-6">
+              <p class="flex gap-2"><span class="text-gold">—</span>Built responsive WordPress sites with Elementor Pro</p>
+              <p class="flex gap-2"><span class="text-gold">—</span>Customized themes, plugins &amp; WooCommerce stores</p>
+              <p class="flex gap-2"><span class="text-gold">—</span>Designed landing, product &amp; property pages</p>
+              <p class="flex gap-2"><span class="text-gold">—</span>Optimized speed, responsiveness &amp; SEO structure</p>
+              <p class="flex gap-2"><span class="text-gold">—</span>Handled maintenance, backups &amp; troubleshooting</p>
+              <p class="flex gap-2"><span class="text-gold">—</span>Supported AI chatbot &amp; API integrations</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-5 border-t border-line">
+              <span class="achievement-chip">40+ websites delivered</span>
+              <span class="achievement-chip">Design + development ownership</span>
+              <span class="achievement-chip">Real estate &amp; WooCommerce focus</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Job 2 -->
+      <div class="fade-up relative">
+        <span class="absolute -left-8 md:-left-10 top-2 w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-bgalt"></span>
+        <div class="chrome">
+          <div class="chrome-bar">
+            <span class="chrome-dot bg-[#e05a4d]"></span>
+            <span class="chrome-dot bg-[#e3b34d]"></span>
+            <span class="chrome-dot bg-[#4da76b]"></span>
+            <span class="chrome-url">investordeals.ae/admin</span>
+          </div>
+          <div class="p-6 sm:p-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-3 mb-1">
+              <h3 class="font-display text-xl sm:text-2xl">Freelance WordPress Website Manager &amp; UI/UX Designer</h3>
+              <span class="font-mono text-xs text-gold">2025 — Present</span>
+            </div>
+            <p class="text-muted text-sm mb-6">InvestorDeals.ae · Freelance / Retainer-Based · Remote, UAE Client</p>
+
+            <p class="text-muted text-[15px] leading-relaxed mb-6">
+              Manage and maintain a UAE-based real estate website on an ongoing retainer — keeping it responsive,
+              organized and aligned with the brand's marketing goals.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-muted mb-6">
+              <p class="flex gap-2"><span class="text-gold">—</span>Maintain the WordPress site on a retainer basis</p>
+              <p class="flex gap-2"><span class="text-gold">—</span>Upload &amp; update property listings and content</p>
+              <p class="flex gap-2"><span class="text-gold">—</span>Build &amp; edit pages in Elementor Pro</p>
+              <p class="flex gap-2"><span class="text-gold">—</span>Run regular updates, backups &amp; testing</p>
+              <p class="flex gap-2"><span class="text-gold">—</span>Improve on-page structure for SEO visibility</p>
+              <p class="flex gap-2"><span class="text-gold">—</span>Coordinate remotely with the client</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-5 border-t border-line">
+              <span class="achievement-chip">Long-term retainer client</span>
+              <span class="achievement-chip">Remote international collaboration</span>
+              <span class="achievement-chip">Real estate listing workflow</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="py-24 md:py-32 border-t border-line/70">
+  <div class="max-w-6xl mx-auto px-6 md:px-10">
+    <div class="fade-up flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14">
+      <div>
+        <p class="eyebrow mb-4">Selected Work</p>
+        <h2 class="font-display text-3xl sm:text-4xl">Featured projects</h2>
+      </div>
+      <p class="text-muted text-sm max-w-sm">A sample of websites built and managed across real estate, eCommerce and business niches.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="projectGrid"></div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education" class="py-24 md:py-32 border-t border-line/70 bg-bgalt">
+  <div class="max-w-6xl mx-auto px-6 md:px-10">
+    <div class="fade-up mb-14">
+      <p class="eyebrow mb-4">Background</p>
+      <h2 class="font-display text-3xl sm:text-4xl">Education &amp; training</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+
+      <div class="fade-up border border-line rounded-xl p-6 bg-surface">
+        <p class="font-mono text-xs text-gold mb-2">2021</p>
+        <h3 class="font-display text-lg mb-1">UI/UX Designing</h3>
+        <p class="text-muted text-sm">E-Hunar Online Skills Program — Figma workflow, wireframing, prototyping &amp; interface design.</p>
+      </div>
+
+      <div class="fade-up border border-line rounded-xl p-6 bg-surface">
+        <p class="font-mono text-xs text-gold mb-2">2020</p>
+        <h3 class="font-display text-lg mb-1">Website Designing</h3>
+        <p class="text-muted text-sm">PSDF Certified Program — WordPress, HTML, CSS &amp; responsive web fundamentals.</p>
+      </div>
+
+      <div class="fade-up border border-line rounded-xl p-6 bg-surface">
+        <p class="font-mono text-xs text-gold mb-2">2019</p>
+        <h3 class="font-display text-lg mb-1">Computer Training &amp; Graphic Designing</h3>
+        <p class="text-muted text-sm">SICS Institute — Computer fundamentals, design basics &amp; Adobe tools.</p>
+      </div>
+
+      <div class="fade-up border border-line rounded-xl p-6 bg-surface">
+        <p class="font-mono text-xs text-gold mb-2">2019</p>
+        <h3 class="font-display text-lg mb-1">Matriculation (Science)</h3>
+        <p class="text-muted text-sm">Board of Intermediate and Secondary Education, Bahawalpur.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="relative py-28 md:py-36 border-t border-line/70 grid-texture overflow-hidden">
+  <div class="pointer-events-none absolute -bottom-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-gold/10 blur-[130px]"></div>
+
+  <div class="max-w-3xl mx-auto px-6 md:px-10 text-center relative fade-up">
+    <p class="eyebrow mb-5">Let's Talk</p>
+    <h2 class="font-display text-4xl sm:text-5xl leading-tight mb-6">
+      Let's build your next<br>website, together.
+    </h2>
+    <p class="text-muted text-[15px] max-w-lg mx-auto mb-10">
+      Available for freelance projects and design opportunities — real estate, eCommerce or business,
+      I'll help you turn it into a site worth visiting.
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-4 mb-14">
+      <a href="mailto:moeen900@gmail.com" class="inline-flex items-center gap-2 rounded-full btn-gold font-semibold text-sm px-8 py-4">
+        moeen900@gmail.com
+      </a>
+      <a href="https://wa.me/923477290072" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-line text-sm font-semibold px-8 py-4 hover:border-gold/60 transition-colors">
+        WhatsApp Me
+      </a>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-mono text-sm text-muted">
+      <a href="tel:+923477290072" class="hover:text-ink transition-colors">+92 347 7290072</a>
+      <a href="https://moeen-design.vercel.app" target="_blank" rel="noopener" class="hover:text-ink transition-colors">Portfolio</a>
+      <a href="https://linkedin.com/in/moeen-raza-68301a2a8/" target="_blank" rel="noopener" class="hover:text-ink transition-colors">LinkedIn</a>
+      <a href="https://instagram.com/moeenraza.design/" target="_blank" rel="noopener" class="hover:text-ink transition-colors">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t border-line/70 py-8">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted font-mono">
+    <p>&copy; <span id="year"></span> Hafiz Moeen Raza. All rights reserved.</p>
+    <p>Rahim Yar Khan, Punjab, Pakistan</p>
+  </div>
+</footer>
+
+<style>
+  .skill-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: #C9A24B;
+    background: rgba(201,162,75,0.08);
+    border: 1px solid rgba(201,162,75,0.25);
+    padding: 6px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .achievement-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: #F2EFE9;
+    background: #202024;
+    border: 1px solid #2A2A2E;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .mobile-link { padding: 4px 0; }
+</style>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  document.querySelectorAll('#mobileMenu a').forEach(a =>
+    a.addEventListener('click', () => mobileMenu.classList.add('hidden'))
+  );
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if (!link) return;
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s => navObserver.observe(s));
+
+  // ---- Projects data (edit this array to add/remove/update project cards) ----
+  const projects = [
+    { name: 'dolaniestates.com', tag: 'Real Estate', desc: 'Property listing website with clean browsing and lead capture.' },
+    { name: 'ivrealestatesales.com', tag: 'Real Estate', desc: 'Sales-focused real estate site with structured listing pages.' },
+    { name: 'aprealtypartners.com', tag: 'Real Estate', desc: 'Realty partnership website built for trust and clarity.' },
+    { name: 'jeffsullivanrealty.com', tag: 'Real Estate', desc: 'Agent-branded realty site with a polished, professional feel.' },
+    { name: 'theoverseaspropertyblog.com', tag: 'Real Estate · Blog', desc: 'Content-driven property blog with organized listing structure.' },
+    { name: 'advantagepoint.co.za', tag: 'Business', desc: 'Corporate business website with a modern, structured layout.' },
+    { name: 'gotitdunn.com', tag: 'Business', desc: 'Service-based business site focused on clear conversion paths.' },
+    { name: 'rewarriors.com', tag: 'Real Estate', desc: 'Real estate brand site with strong visual hierarchy.' },
+    { name: 'arshiyacollection.com', tag: 'Fashion · eCommerce', desc: 'WooCommerce fashion store with product-first presentation.' },
+    { name: 'anmwear.com', tag: 'Fashion · eCommerce', desc: 'Apparel eCommerce store built for a smooth shopping experience.' },
+  ];
+
+  const grid = document.getElementById('projectGrid');
+  grid.innerHTML = projects.map(p => `
+    <div class="fade-up chrome card-hover">
+      <div class="chrome-bar">
+        <span class="chrome-dot bg-[#e05a4d]"></span>
+        <span class="chrome-dot bg-[#e3b34d]"></span>
+        <span class="chrome-dot bg-[#4da76b]"></span>
+        <span class="chrome-url">${p.name}</span>
+      </div>
+      <div class="p-6 bg-[#141416]">
+        <div class="h-28 rounded-lg mb-5 border border-line bg-gradient-to-br from-surface2 to-transparent flex items-center justify-center">
+          <span class="font-display italic text-muted text-sm">Preview coming soon</span>
+        </div>
+        <span class="font-mono text-[11px] text-gold uppercase tracking-wide">${p.tag}</span>
+        <h3 class="font-display text-lg mt-2 mb-2">${p.name}</h3>
+        <p class="text-muted text-sm leading-relaxed mb-5">${p.desc}</p>
+        <a href="https://${p.name}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-gold transition-colors">
+          View Project
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  `).join('');
+  // re-observe newly injected project cards for scroll reveal
+  grid.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
